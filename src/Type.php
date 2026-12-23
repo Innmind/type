@@ -14,6 +14,10 @@ interface Type
      */
     #[\NoDiscard]
     public function allows(mixed $value): bool;
+
+    /**
+     * @param self<*> $type
+     */
     #[\NoDiscard]
     public function accepts(self $type): bool;
 
