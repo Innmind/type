@@ -11,6 +11,8 @@ final class Build
 
     /**
      * @psalm-pure
+     *
+     * @return Type<mixed>
      */
     #[\NoDiscard]
     public static function fromReflection(?\ReflectionType $type): Type
@@ -23,6 +25,8 @@ final class Build
 
     /**
      * @psalm-pure
+     *
+     * @return Type<mixed>
      */
     private static function analyze(\ReflectionType $refl): Type
     {
@@ -44,10 +48,15 @@ final class Build
 
     /**
      * @psalm-pure
+     *
+     * @return Type<mixed>
      */
     private static function ofNamed(\ReflectionNamedType $refl): Type
     {
-        /** @psalm-suppress ArgumentTypeCoercion */
+        /**
+         * @psalm-suppress ArgumentTypeCoercion
+         * @var Type<mixed>
+         */
         return match ($refl->getName()) {
             'string' => Primitive::string(),
             'int' => Primitive::int(),
@@ -66,6 +75,8 @@ final class Build
 
     /**
      * @psalm-pure
+     *
+     * @return Type<mixed>
      */
     private static function ofUnion(\ReflectionUnionType $refl): Type
     {
@@ -92,6 +103,8 @@ final class Build
 
     /**
      * @psalm-pure
+     *
+     * @return Type<mixed>
      */
     private static function ofIntersection(\ReflectionIntersectionType $refl): Type
     {
